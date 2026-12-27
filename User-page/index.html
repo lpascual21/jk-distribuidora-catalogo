@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Distribuidora JK: fabricamos sabores para compartir. Postres, dulces y pasapalos." />
+    <title>Distribuidora JK — Fabricamos sabores para compartir</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- === HEADER: Inicio === -->
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <!-- HEADER: Bloque Marca / Logo -->
+        <a class="brand" href="#home">
+          <!-- Replace assets/logo.svg with the official logo when ready -->
+          <img src="assets/logo.svg" alt="Logo Distribuidora JK" width="56" height="56" />
+          <span>
+            <h1>Distribuidora JK</h1>
+            <p>Fabricamos sabores para compartir</p>
+          </span>
+        </a>
+
+        <!-- HEADER: Bloque Menú / Pedido (espacio reservado para enlaces futuros) -->
+        <nav class="header-actions" aria-label="Menú y pedido">
+          <!-- SLOT: futuros enlaces de navegación (ej. Catálogo, Pagos, Contacto) -->
+          <button type="button" class="btn btn-gold btn-icon" id="open-cart" aria-controls="cart">
+            Pedido
+            <span class="badge" id="cart-badge" hidden>0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <!-- === HEADER: Fin === -->
+
+    <main id="home">
+      <!-- === HERO (PORTADA): Inicio === -->
+      <section class="hero">
+        <div class="wrap">
+          <h2>Sabores para la mesa y detalles para llevar.</h2>
+          <div class="accent" aria-hidden="true"></div>
+          <p>
+            Catálogo de postres, dulces y pasapalos de Distribuidora JK. Elige, arma tu pedido
+            y respeta el stock del día. En esta fase el envío por WhatsApp es manual.
+          </p>
+        </div>
+      </section>
+      <!-- === HERO (PORTADA): Fin === -->
+
+      <!-- === CATÁLOGO (FILTROS Y PRODUCTOS): Inicio === -->
+      <section class="section" aria-labelledby="catalog-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 id="catalog-title">Catálogo</h2>
+              <p>Filtra por categoría. Precios y stock se editan a mano en el archivo de productos.</p>
+            </div>
+            <div class="filters" id="filters" role="toolbar" aria-label="Filtros de categoría"></div>
+          </div>
+          <div class="catalog" id="catalog"></div>
+        </div>
+      </section>
+      <!-- === CATÁLOGO (FILTROS Y PRODUCTOS): Fin === -->
+
+      <!-- === CARTERA TEMPORAL (MÉTODOS DE PAGO - PRUEBA): Inicio === -->
+      <!-- From Uiverse.io by byllzz - https://uiverse.io/byllzz/rude-bat-50
+           MIT License, Copyright (c) byllzz (Bilal Malik) -->
+      <section class="section jk-wallet-section" id="payment-methods-test" aria-labelledby="payment-methods-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 id="payment-methods-title">Métodos de pago (prueba)</h2>
+              <p>Bloque visual temporal. Pasa el cursor o toca la cartera para ver las opciones disponibles.</p>
+            </div>
+          </div>
+
+          <div class="jk-wallet-layout">
+            <div class="jk-wallet-stage">
+              <div class="jk-wallet" id="jk-wallet" role="button" tabindex="0" aria-expanded="false" aria-label="Abrir cartera de métodos de pago">
+                <div class="jk-wallet-back"></div>
+
+                <div class="jk-wallet-card jk-wallet-card--pago-movil" data-wallet-method="pago-movil" tabindex="0">
+                  <div class="jk-wallet-card-inner">
+                    <div class="jk-wallet-card-top">
+                      <span>Pago Móvil</span>
+                      <div class="jk-wallet-chip" aria-hidden="true"></div>
+                    </div>
+                    <div class="jk-wallet-card-bottom">
+                      <div class="jk-wallet-card-info">
+                        <span class="jk-wallet-label">Banco de Venezuela</span>
+                        <span class="jk-wallet-value">C.I. V-12345678</span>
+                      </div>
+                      <div class="jk-wallet-number-wrap">
+                        <span class="jk-wallet-hidden-stars">**** 0000</span>
+                        <span class="jk-wallet-number">0414-0000000</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="jk-wallet-card jk-wallet-card--transfer" data-wallet-method="transfer" tabindex="0">
+                  <div class="jk-wallet-card-inner">
+                    <div class="jk-wallet-card-top">
+                      <span>Transferencia</span>
+                      <div class="jk-wallet-chip" aria-hidden="true"></div>
+                    </div>
+                    <div class="jk-wallet-card-bottom">
+                      <div class="jk-wallet-card-info">
+                        <span class="jk-wallet-label">Banco de Venezuela</span>
+                        <span class="jk-wallet-value">Cuenta corriente</span>
+                      </div>
+                      <div class="jk-wallet-number-wrap">
+                        <span class="jk-wallet-hidden-stars">**** 0000</span>
+                        <span class="jk-wallet-number">0102-0000-00-0000000000</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="jk-wallet-card jk-wallet-card--binance" data-wallet-method="binance" tabindex="0">
+                  <div class="jk-wallet-card-inner">
+                    <div class="jk-wallet-card-top">
+                      <span>Binance</span>
+                      <div class="jk-wallet-chip" aria-hidden="true"></div>
+                    </div>
+                    <div class="jk-wallet-card-bottom">
+                      <div class="jk-wallet-card-info">
+                        <span class="jk-wallet-label">Correo</span>
+                        <span class="jk-wallet-value">prueba@ejemplo.com</span>
+                      </div>
+                      <div class="jk-wallet-number-wrap">
+                        <span class="jk-wallet-hidden-stars">**** 6789</span>
+                        <span class="jk-wallet-number">Pay ID 123456789</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="jk-wallet-pocket">
+                  <svg class="jk-wallet-pocket-svg" viewBox="0 0 280 160" fill="none" aria-hidden="true">
+                    <path
+                      class="jk-wallet-pocket-fill"
+                      d="M 0 20 C 0 10, 5 10, 10 10 C 20 10, 25 25, 40 25 L 240 25 C 255 25, 260 10, 270 10 C 275 10, 280 10, 280 20 L 280 120 C 280 155, 260 160, 240 160 L 40 160 C 20 160, 0 155, 0 120 Z"
+                    ></path>
+                    <path
+                      class="jk-wallet-pocket-stitch"
+                      d="M 8 22 C 8 16, 12 16, 15 16 C 23 16, 27 29, 40 29 L 240 29 C 253 29, 257 16, 265 16 C 268 16, 272 16, 272 22 L 272 120 C 272 150, 255 152, 240 152 L 40 152 C 25 152, 8 152, 8 120 Z"
+                      stroke-width="1.5"
+                      stroke-dasharray="6 4"
+                    ></path>
+                  </svg>
+                  <div class="jk-wallet-pocket-content">
+                    <div class="jk-wallet-balance-box">
+                      <div class="jk-wallet-balance-stars">******</div>
+                      <div class="jk-wallet-balance-real" data-wallet-balance>$ 0.00</div>
+                    </div>
+                    <div class="jk-wallet-balance-label">
+                      Total Balance
+                      <span class="jk-wallet-bcv-note">Tasa BCV (prueba)</span>
+                    </div>
+                    <div class="jk-wallet-eye-wrapper" aria-hidden="true">
+                      <svg
+                        class="jk-wallet-eye-icon jk-wallet-eye-slash"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <line x1="3" y1="3" x2="21" y2="21"></line>
+                      </svg>
+                      <svg
+                        class="jk-wallet-eye-icon jk-wallet-eye-open"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="jk-wallet-detail" id="jk-wallet-detail" aria-live="polite">
+              <p class="jk-wallet-detail-kicker">Detalle del método (prueba)</p>
+              <h3 data-wallet-detail-title>Pago Móvil</h3>
+              <dl class="jk-wallet-detail-list" data-wallet-detail-list>
+                <div><dt>Banco</dt><dd>Banco de Venezuela</dd></div>
+                <div><dt>Cédula</dt><dd>V-12345678</dd></div>
+                <div><dt>Teléfono</dt><dd>0414-0000000</dd></div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <!-- === CARTERA TEMPORAL (MÉTODOS DE PAGO - PRUEBA): Fin === -->
+    </main>
+
+    <!-- === FOOTER (REDES Y CONTACTO): Inicio === -->
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Distribuidora JK. Fabricamos sabores para compartir.</p>
+        <p class="footer-links">
+          <a class="footer-link" data-link="instagram" href="https://www.instagram.com/jkalimentos.ve/" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Instagram
+          </a>
+          <span aria-hidden="true">·</span>
+          <a class="footer-link" data-link="whatsapp" href="https://wa.me/584144051681" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            WhatsApp
+          </a>
+        </p>
+      </div>
+    </footer>
+    <!-- === FOOTER (REDES Y CONTACTO): Fin === -->
+
+    <!-- === CARRITO LATERAL: Inicio === -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="cart" id="cart" aria-hidden="true" aria-labelledby="cart-title">
+      <div class="cart-head">
+        <h2 id="cart-title">Tu pedido</h2>
+        <button type="button" class="close-icon" id="close-cart" aria-label="Cerrar pedido">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-foot">
+        <div class="total-row">
+          <span>Total</span>
+          <strong id="cart-total">$ 0.00</strong>
+        </div>
+        <div class="cart-actions">
+          <button type="button" class="btn btn-ghost" id="clear-cart">Vaciar</button>
+          <a class="btn btn-red" data-link="whatsapp" href="https://wa.me/584144051681" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+        </div>
+        <p class="note">El botón solo abre el chat. No envía el pedido ni descuenta stock en un servidor.</p>
+        <p class="notice" id="cart-notice" hidden></p>
+      </div>
+    </aside>
+    <!-- === CARRITO LATERAL: Fin === -->
+
+    <!-- === SCRIPTS: Inicio === -->
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+    <!-- === SCRIPTS: Fin === -->
+  </body>
+</html>
