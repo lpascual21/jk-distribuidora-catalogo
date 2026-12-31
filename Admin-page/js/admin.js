@@ -447,6 +447,7 @@
     attachThumbFallbacks(els.pipelineBoard);
   }
 
+  // Renderiza filas de tabla con data-label para formato tarjeta en pantallas móviles
   function renderTable(filteredList) {
     if (!filteredList.length) {
       els.tableBody.innerHTML =
@@ -462,10 +463,10 @@
 
         return (
           "<tr>" +
-          "<td>" +
+          '<td data-label="Producto">' +
           '<div class="table-product-cell">' +
           renderThumbHtml(p) +
-          "<div>" +
+          '<div class="table-product-text">' +
           '<span class="table-product-name">' +
           escapeHtml(p.name) +
           "</span>" +
@@ -475,10 +476,10 @@
           "</div>" +
           "</div>" +
           "</td>" +
-          "<td>" +
+          '<td data-label="Categoría">' +
           escapeHtml(p.category) +
           "</td>" +
-          "<td>" +
+          '<td data-label="Etapa">' +
           '<select class="stage-select" aria-label="Etapa de ' +
           escapeHtml(p.name) +
           '" data-stage-select="' +
@@ -487,16 +488,16 @@
           buildStageOptionsHtml(p.status) +
           "</select>" +
           "</td>" +
-          "<td>" +
+          '<td data-label="Precio ($)">' +
           formatMoney(p.unitPrice) +
           "</td>" +
-          "<td>" +
+          '<td data-label="Mayoreo ($)">' +
           wholesaleLabel +
           "</td>" +
-          "<td>" +
+          '<td data-label="Stock ref.">' +
           p.stock +
           "</td>" +
-          "<td>" +
+          '<td data-label="Acciones">' +
           '<div class="table-actions">' +
           '<button type="button" class="btn btn-ghost btn-sm" data-edit="' +
           escapeHtml(p.id) +
