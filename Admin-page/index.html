@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Panel administrativo local para gestionar el catálogo de Distribuidora JK." />
+    <title>Admin — Distribuidora JK</title>
+    <link rel="icon" href="../User-page/assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- === HEADER ADMIN: Inicio === -->
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <div class="brand">
+          <img src="../User-page/assets/logo.svg" alt="Logo Distribuidora JK" width="48" height="48" />
+          <div>
+            <h1>Distribuidora JK</h1>
+            <p>Panel administrativo del catálogo</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a class="btn btn-ghost" href="../User-page/index.html" target="_blank" rel="noopener noreferrer">
+            Ver tienda
+          </a>
+          <button type="button" class="btn btn-gold" id="open-create-btn">
+            + Nuevo producto
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- === HEADER ADMIN: Fin === -->
+
+    <main class="admin-main">
+      <div class="wrap">
+        <!-- === BARRA DE ESTADO Y EXPORTACIÓN: Inicio === -->
+        <section class="export-bar" aria-label="Estado del catálogo y exportación">
+          <div class="export-info">
+            <div class="export-status-row">
+              <span class="status-pill" id="draft-status">Sin cambios pendientes</span>
+              <span class="summary-count" id="catalog-summary">0 productos</span>
+            </div>
+            <p class="export-help">
+              Los cambios se guardan automáticamente en este navegador. Cuando termines, descarga o copia el catálogo
+              para actualizar la tienda.
+            </p>
+          </div>
+
+          <div class="export-actions">
+            <button type="button" class="btn btn-gold" id="download-export-btn">
+              Descargar catálogo
+            </button>
+            <button type="button" class="btn btn-ghost" id="copy-export-btn">
+              Copiar catálogo
+            </button>
+            <button type="button" class="btn btn-danger-ghost" id="reset-draft-btn">
+              Restaurar original
+            </button>
+          </div>
+
+          <p class="admin-notice" id="admin-notice" role="status" aria-live="polite" hidden></p>
+
+          <details class="export-guide">
+            <summary>¿Cómo actualizar la tienda con este catálogo? (3 pasos simples)</summary>
+            <ol>
+              <li>Pulsa <strong>Descargar catálogo</strong> (se bajará el archivo <code>products.js</code>) o <strong>Copiar catálogo</strong> para copiar su contenido.</li>
+              <li>Reemplaza el archivo <code>User-page/js/products.js</code> con la versión nueva.</li>
+              <li>Si elegiste fotos nuevas desde tu equipo, cópialas dentro de la carpeta <code>User-page/assets/</code> con el nombre exacto indicado.</li>
+            </ol>
+          </details>
+        </section>
+        <!-- === BARRA DE ESTADO Y EXPORTACIÓN: Fin === -->
+
+        <!-- === FILTROS, BUSCADOR Y SELECTOR DE VISTA: Inicio === -->
+        <section class="toolbar" aria-label="Filtros y vista">
+          <div class="toolbar-search">
+            <label class="sr-only" for="search-input">Buscar producto</label>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Buscar producto por nombre..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filters" id="category-filters" role="toolbar" aria-label="Filtrar por categoría"></div>
+
+          <div class="view-switcher" role="group" aria-label="Cambiar vista">
+            <button type="button" class="view-btn is-active" data-view="board" aria-pressed="true">
+              Tablero
+            </button>
+            <button type="button" class="view-btn" data-view="table" aria-pressed="false">
+              Tabla
+            </button>
+          </div>
+        </section>
+        <!-- === FILTROS, BUSCADOR Y SELECTOR DE VISTA: Fin === -->
+
+        <!-- === VISTA PRINCIPAL: TABLERO PIPELINE: Inicio === -->
+        <section class="pipeline-section" id="board-view" aria-label="Tablero por estado del catálogo">
+          <div class="pipeline-board" id="pipeline-board"></div>
+        </section>
+        <!-- === VISTA PRINCIPAL: TABLERO PIPELINE: Fin === -->
+
+        <!-- === VISTA SECUNDARIA: TABLA DE PRODUCTOS: Inicio === -->
+        <section class="table-section" id="table-view" aria-label="Tabla de productos" hidden>
+          <div class="table-wrap">
+            <table class="products-table">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Categoría</th>
+                  <th>Etapa</th>
+                  <th>Precio ($)</th>
+                  <th>Mayoreo ($)</th>
+                  <th>Stock ref.</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <!-- === VISTA SECUNDARIA: TABLA DE PRODUCTOS: Fin === -->
+      </div>
+    </main>
+
+    <!-- === MODAL CRUD DE PRODUCTO: Inicio === -->
+    <div class="overlay" id="modal-overlay" hidden></div>
+    <section
+      class="modal"
+      id="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-head">
+        <h2 id="modal-title">Nuevo producto</h2>
+        <button type="button" class="close-icon" id="close-modal-btn" aria-label="Cerrar formulario">×</button>
+      </div>
+
+      <form class="product-form" id="product-form" novalidate>
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="field-name">Nombre del producto *</label>
+            <input type="text" id="field-name" required placeholder="Ej. Torta de zanahoria" />
+          </div>
+
+          <div class="field">
+            <label for="field-category">Categoría *</label>
+            <select id="field-category" required>
+              <option value="Postres">Postres</option>
+              <option value="Dulces">Dulces</option>
+              <option value="Pasapalos">Pasapalos</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="field-status">Etapa en el catálogo *</label>
+            <select id="field-status" required>
+              <option value="coming_soon">Borrador / Por revisar (Próximamente)</option>
+              <option value="made_to_order">Activo en catálogo (Disponible bajo pedido)</option>
+              <option value="daily_batch">Lote del día (Cupos del día)</option>
+              <option value="sold_out">Agotado / Pausado (Agotado)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="field-unit-price">Precio unitario ($) *</label>
+            <input type="number" id="field-unit-price" step="0.01" min="0" required placeholder="0.00" />
+          </div>
+
+          <div class="field">
+            <label for="field-wholesale-price">Precio al mayor ($) *</label>
+            <input type="number" id="field-wholesale-price" step="0.01" min="0" required placeholder="0.00" />
+          </div>
+
+          <div class="field">
+            <label for="field-min-wholesale">Cantidad mínima al mayor</label>
+            <input type="number" id="field-min-wholesale" step="1" min="0" value="3" />
+          </div>
+
+          <div class="field">
+            <label for="field-stock">Stock / cupos de referencia</label>
+            <input type="number" id="field-stock" step="1" min="0" value="0" />
+          </div>
+
+          <div class="field field-full">
+            <label for="field-description">Descripción corta</label>
+            <textarea id="field-description" rows="2" placeholder="Describe sabores, porciones o presentación..."></textarea>
+          </div>
+
+          <!-- Bloque de imagen local + ruta manual -->
+          <div class="field field-full image-field">
+            <span class="field-label">Foto del producto</span>
+            <div class="image-editor">
+              <div class="image-preview-box" id="image-preview-box">
+                <img id="image-preview" alt="Vista previa del producto" hidden />
+                <span class="image-preview-fallback" id="image-preview-fallback">Sin vista previa</span>
+              </div>
+
+              <div class="image-controls">
+                <label class="btn btn-ghost file-btn" for="image-file-input">
+                  Elegir foto desde mi equipo
+                </label>
+                <input type="file" id="image-file-input" accept="image/*" class="sr-only" />
+
+                <div class="field">
+                  <label for="field-image">Ruta de la imagen en el catálogo</label>
+                  <input type="text" id="field-image" placeholder="assets/chocolate-cake.jpg" />
+                </div>
+
+                <p class="field-hint" id="image-hint">
+                  Si eliges una foto de tu equipo, se sugiere la ruta <code>assets/...</code>; recuerda copiar la foto en <code>User-page/assets/</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <details class="field field-full advanced-details">
+            <summary>Opción avanzada: identificador interno (slug)</summary>
+            <div class="field advanced-inner">
+              <label for="field-id">ID único (solo letras minúsculas, números y guiones)</label>
+              <input type="text" id="field-id" placeholder="ej. torta-de-zanahoria" />
+            </div>
+          </details>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-modal-btn">Cancelar</button>
+          <button type="submit" class="btn btn-gold" id="save-product-btn">Guardar producto</button>
+        </div>
+      </form>
+    </section>
+    <!-- === MODAL CRUD DE PRODUCTO: Fin === -->
+
+    <!-- === MODAL DE CONFIRMACIÓN: Inicio === -->
+    <div class="overlay" id="confirm-overlay" hidden></div>
+    <section
+      class="modal modal-sm"
+      id="confirm-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-title"
+      hidden
+    >
+      <div class="modal-head">
+        <h2 id="confirm-title">Confirmar acción</h2>
+        <button type="button" class="close-icon" id="close-confirm-btn" aria-label="Cerrar confirmación">×</button>
+      </div>
+      <div class="confirm-body">
+        <p id="confirm-message"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-confirm-btn">Cancelar</button>
+          <button type="button" class="btn btn-red" id="accept-confirm-btn">Confirmar</button>
+        </div>
+      </div>
+    </section>
+    <!-- === MODAL DE CONFIRMACIÓN: Fin === -->
+
+    <!-- === SCRIPTS: Inicio === -->
+    <script src="../User-page/js/products.js"></script>
+    <script src="js/admin.js"></script>
+    <!-- === SCRIPTS: Fin === -->
+  </body>
+</html>

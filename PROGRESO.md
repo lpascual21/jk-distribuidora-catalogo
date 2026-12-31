@@ -74,24 +74,28 @@ El inventario vive en `User-page/js/products.js` y se descuenta **solo en esta p
 
 ## Handoff (Relevo entre editores / agentes)
 
-- **Último editor / modelo:** Antigravity (`Gemini Helium (High)`) — 2026-12-31.
-- **Archivos tocados:** `User-page/index.html`, `User-page/css/styles.css`, `User-page/js/app.js` (corrección de overflow en tarjetas `Transferencia`/`Binance`, textos en español `"Total del pedido"` y `"Monto referencial en USD"`, `aria-hidden` en asteriscos y saldo oculto, `visibility: hidden` en `.jk-wallet-balance-real`, caché de `totalAmount()`/`totalUnits()` en `renderCart()`, estado neutro `"Selecciona una tarjeta"` en `#jk-wallet-detail` al deseleccionar/cerrar y alineación de comentarios `Inicio/Fin`), `PROGRESO.md`.
+- **Último editor / modelo:** Antigravity (`Gemini Hydrogen (Medium)`) — 2026-12-31.
+- **Archivos tocados:** `Admin-page/index.html`, `Admin-page/css/styles.css`, `Admin-page/js/admin.js` (pulido visual del modal sin scroll horizontal, columna `"Lote del día"` en una línea, y botones `"Descargar catálogo"` / `"Copiar catálogo"`), `PROGRESO.md`. (`User-page/` y `User-page/js/products.js` intactos).
 - **Resultado del testeo:**
-  - `node --check User-page/js/products.js` → exit `0` (OK).
-  - `node --check User-page/js/app.js` → exit `0` (OK).
-  - Verificación de `var` en ambos JS → `0` coincidencias.
-  - `git status -s` → `User-page/js/products.js` intacto y `Admin-page/` no tocada.
+  - `node --check Admin-page/js/admin.js` → exit `0` (OK).
+  - Verificación de `var` en `Admin-page/js/admin.js` → `0` coincidencias.
+  - `git status -s` → `User-page/` sin modificaciones.
 - **Qué quedó listo:**
-  - La sección `#payment-methods-test` quedó consistente en español (`"Total del pedido"`, `"Monto referencial en USD"`), sin desbordes horizontales en escritorio/`<= 720px`/`<= 480px` (`flex-wrap: wrap` global y `overflow-wrap: anywhere`), con accesibilidad ARIA completa (`aria-hidden` sincronizado en `[data-wallet-balance]` y asteriscos decorativos), centrado de `.jk-wallet::after`, caché en `renderCart()`, estado neutro `"Selecciona una tarjeta"` en `#jk-wallet-detail` y comentarios `Inicio/Fin` alineados.
+  - Modal CRUD en `Admin-page/css/styles.css` sin scroll horizontal (`overflow-x: hidden`, `min-width: 0` en contenedores grid y `overflow-wrap: anywhere` en hints), más ancho en escritorio (`min(100% - 2rem, 740px)`) y espaciado compacto para leer completo `"Etapa en el catálogo"`.
+  - Tercera columna del tablero renombrada a `"Lote del día"` (manteniendo `daily_batch`) para alinear las 4 columnas horizontalmente.
+  - Botones principales renombrados a **`Descargar catálogo`** y **`Copiar catálogo`** (descargando `products.js`) con guía de 3 pasos actualizada para usuario no técnico.
 - **Qué sigue pendiente:**
-  - Revisión manual en navegador (`Go Live`) del bloque `#payment-methods-test`, catálogo y carrito.
-  - Prototipo funcional de `Admin-page/` (CRUD local, vista previa de imagen, borrador en `localStorage`, exportar/copiar `products.js`).
+  - Prueba manual en navegador (`Go Live`) de `Admin-page/index.html` y `User-page/index.html`.
   - Reemplazar logo oficial, agregar fotos reales en `User-page/assets/` y confirmar número final de WhatsApp en `window.JK_CONFIG`.
 - **Siguiente editor:** Cualquier agente (Antigravity, Cursor, VS Code, OpenCode).
 - **Siguiente paso exacto:**
-  1. Verificar en navegador (`Go Live`) la cartera `#payment-methods-test` (especialmente tarjetas `Transferencia`/`Binance`, saldo sincronizado y estado `"Selecciona una tarjeta"`) y luego iniciar diagnóstico y plan para construir `Admin-page/`.
+  1. Verificar en navegador (`Go Live`) el modal de edición, la alineación del tablero de 4 columnas y los botones de exportación en `Admin-page/index.html`.
 
 ### Historial de avance
+
+- **2026-12-31 — Antigravity (`Gemini Hydrogen (Medium)`):** Pulido visual en `Admin-page/` (`Admin-page/index.html`, `Admin-page/css/styles.css`, `Admin-page/js/admin.js`): se eliminó el scroll horizontal del modal (`overflow-x: hidden`, `min-width: 0`), se amplió a `740px` en escritorio con padding compacto; se acortó la 3.ª columna a `"Lote del día"` (conservando `daily_batch`); y se renombraron los botones a `"Descargar catálogo"` y `"Copiar catálogo"` manteniendo `products.js` como archivo descargado. Validado con `node --check` (exit `0`), `0` `var` y `User-page/` intacta.
+
+- **2026-12-31 — Antigravity (`Gemini Hydrogen (XHigh)`):** Se creó la estructura inicial de `Admin-page/` (`Admin-page/index.html`, `Admin-page/css/styles.css`, `Admin-page/js/admin.js`) en ES6+ (`0` `var`), diseño responsive móvil-primero + escritorio y paleta JK, sin modificar `User-page/` ni `User-page/js/products.js`. Incluye tablero pipeline de 4 etapas (selector rápido + *drag & drop*), vista tabla, filtros/buscador, formulario CRUD con vista previa de imagen local/ruta manual, confirmaciones modales, borrador en `localStorage` y exportador local (copiar/descargar `products.js` conservando `window.JK_CONFIG`). Validado con `node --check` (exit `0`), `41/41` IDs DOM verificados y smoke test VM de exportación exitosa.
 
 - **2026-12-31 — Antigravity (`Gemini Helium (High)`):** Segunda pasada de auditoría y corrección sobre `#payment-methods-test` en `User-page/index.html`, `User-page/css/styles.css` y `User-page/js/app.js`: se movió `flex-wrap: wrap` a `.jk-wallet-card-bottom` global y se quitó `flex-shrink: 0` en `.jk-wallet-number-wrap` (con `overflow-wrap: anywhere`) para evitar overflow en escritorio/`<= 720px`; se centró `.jk-wallet::after`; se actualizó `"Total Balance"` / `"Tasa BCV"` a `"Total del pedido"` / `"Monto referencial en USD"`; se agregó `aria-hidden="true"` a asteriscos decorativos y sincronización de `aria-hidden` + `visibility` en `[data-wallet-balance]`; se cachearon `totalUnits()` y `totalAmount()` en `renderCart()`; se estableció `"Selecciona una tarjeta"` en `#jk-wallet-detail` al deseleccionar/cerrar; y se alinearon comentarios `Inicio/Fin`. Validado con `node --check` (exit `0`), `0` `var` y `products.js` sin cambios.
 
