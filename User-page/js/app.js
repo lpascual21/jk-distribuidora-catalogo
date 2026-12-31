@@ -27,6 +27,7 @@
     clear: document.getElementById("clear-cart"),
     notice: document.getElementById("cart-notice"),
     year: document.getElementById("year"),
+    walletBalance: document.querySelector("[data-wallet-balance]"),
     instagram: document.querySelectorAll("[data-link='instagram']"),
     whatsapp: document.querySelectorAll("[data-link='whatsapp']")
   };
@@ -249,9 +250,14 @@
   }
 
   function renderCart() {
-    els.badge.textContent = String(totalUnits());
-    els.badge.hidden = totalUnits() === 0;
-    els.total.textContent = formatPrice(totalAmount());
+    const units = totalUnits();
+    const formattedTotal = formatPrice(totalAmount());
+    els.badge.textContent = String(units);
+    els.badge.hidden = units === 0;
+    els.total.textContent = formattedTotal;
+    if (els.walletBalance) {
+      els.walletBalance.textContent = formattedTotal;
+    }
 
     if (!cart.length) {
       els.items.innerHTML =
@@ -468,7 +474,7 @@
   });
   // === EVENTOS GLOBALES: Fin ===
 
-  // === HEADER COMPACTO Y CARTERA TEMPORAL: Inicio ===
+  // === HEADER COMPACTO Y MÉTODOS DE PAGO: Inicio ===
   // Compacta el header al bajar usando rAF e histéresis para evitar tirones en móvil
   function setupCompactHeader() {
     if (!els.header) return;
@@ -494,9 +500,11 @@
     update();
   }
 
-  // Controla la prueba temporal de métodos de pago por clic/tap (sin hover ni mouseenter)
+  // Controla la sección de métodos de pago por clic/tap (sin hover ni mouseenter)
   function setupWalletTest() {
     const wallet = document.getElementById("jk-wallet");
+    const pocket = wallet ? wallet.querySelector(".jk-wallet-pocket") : null;
+    const detailPanel = document.getElementById("jk-wallet-detail");
     const detailTitle = document.querySelector("[data-wallet-detail-title]");
     const detailList = document.querySelector("[data-wallet-detail-list]");
     if (!wallet || !detailTitle || !detailList) return;
@@ -530,8 +538,15 @@
     let isOpen = false;
     let selectedKey = null;
 
+    // Pinta los datos del método elegido o el estado neutro si no hay tarjeta seleccionada
     function renderDetail(key) {
-      const info = methodData[key] || methodData["pago-movil"];
+      if (!key || !methodData[key]) {
+        detailTitle.textContent = "Selecciona una tarjeta";
+        detailList.innerHTML =
+          "<div><dt>Opciones</dt><dd>Abre la cartera y toca una tarjeta para ver sus datos.</dd></div>";
+        return;
+      }
+      const info = methodData[key];
       detailTitle.textContent = info.title;
       detailList.innerHTML = info.rows
         .map(function (row) {
@@ -546,18 +561,25 @@
         .join("");
     }
 
+    // Sincroniza clases visuales, atributos ARIA y el panel lateral de detalle
     function syncWalletState() {
       wallet.classList.toggle("is-open", isOpen);
-      wallet.setAttribute("aria-expanded", String(isOpen));
+      if (pocket) {
+        pocket.setAttribute("aria-expanded", String(isOpen));
+      }
+      if (els.walletBalance) {
+        els.walletBalance.setAttribute("aria-hidden", String(!isOpen));
+      }
       cards.forEach(function (card) {
         const key = card.getAttribute("data-wallet-method");
-        card.classList.toggle("is-selected", isOpen && key === selectedKey);
+        const isSelected = isOpen && key === selectedKey;
+        card.classList.toggle("is-selected", isSelected);
+        card.setAttribute("aria-pressed", String(isSelected));
       });
-      if (selectedKey) {
-        renderDetail(selectedKey);
-      }
+      renderDetail(isOpen ? selectedKey : null);
     }
 
+    // Cierra la cartera y limpia la tarjeta seleccionada
     function closeWallet() {
       if (!isOpen && !selectedKey) return;
       isOpen = false;
@@ -565,6 +587,7 @@
       syncWalletState();
     }
 
+    // Abre o alterna la selección de una tarjeta al hacer clic/tap o usar teclado
     function handleCardAction(key) {
       if (!isOpen) {
         isOpen = true;
@@ -592,8 +615,11 @@
       }
     });
 
+    // Cierra solo si el clic ocurre fuera de la cartera y fuera del panel de detalle
     document.addEventListener("click", function (e) {
-      if (!wallet.contains(e.target)) {
+      const inWallet = wallet.contains(e.target);
+      const inDetail = detailPanel ? detailPanel.contains(e.target) : false;
+      if (!inWallet && !inDetail) {
         closeWallet();
       }
     });
@@ -620,7 +646,7 @@
       }
     });
   }
-  // === HEADER COMPACTO Y CARTERA TEMPORAL: Fin ===
+  // === HEADER COMPACTO Y MÉTODOS DE PAGO: Fin ===
 
   // === INICIALIZACIÓN: Inicio ===
   if (els.year) els.year.textContent = String(new Date().getFullYear());

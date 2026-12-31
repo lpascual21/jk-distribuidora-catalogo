@@ -828,15 +828,18 @@ a:hover {
 @media (prefers-reduced-motion: reduce) {
   .site-header,
   .site-header *,
-  .site-header *::before {
+  .site-header *::before,
+  .jk-wallet,
+  .jk-wallet * {
     transition: none !important;
+    animation: none !important;
   }
 }
 /* === RESPONSIVE GENERAL (720px / 480px / 420px / REDUCED MOTION): Fin === */
 
-/* === CARTERA TEMPORAL (.jk-wallet-*): Inicio === */
+/* === SECCIÓN MÉTODOS DE PAGO (.jk-wallet-*): Inicio === */
 /* ==========================================================================
-   SECCIÓN TEMPORAL: Métodos de pago (prueba)
+   SECCIÓN: Métodos de pago
    From Uiverse.io by byllzz - https://uiverse.io/byllzz/rude-bat-50
    MIT License, Copyright (c) byllzz (Bilal Malik)
    ========================================================================== */
@@ -876,6 +879,10 @@ a:hover {
   content: "Toca o haz clic para ver los datos";
   position: absolute;
   bottom: -28px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  line-height: 1.2;
   font-style: italic;
   color: var(--gold-light);
   font-size: 0.85rem;
@@ -924,6 +931,12 @@ a:hover {
   animation: jkWalletSlideIntoPocket 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
 
+.jk-wallet-card:focus-visible,
+.jk-wallet-pocket:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
 .jk-wallet-card-inner {
   display: flex;
   flex-direction: column;
@@ -951,9 +964,10 @@ a:hover {
 
 .jk-wallet-card-bottom {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 0.5rem;
+  gap: 0.25rem 0.5rem;
 }
 
 .jk-wallet-card-info {
@@ -976,7 +990,7 @@ a:hover {
 
 .jk-wallet-number-wrap {
   text-align: right;
-  flex-shrink: 0;
+  max-width: 100%;
 }
 
 .jk-wallet-hidden-stars {
@@ -990,6 +1004,7 @@ a:hover {
   letter-spacing: 0.03em;
   font-family: monospace;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 /* Tarjetas adaptadas a paleta Distribuidora JK */
@@ -1086,11 +1101,12 @@ a:hover {
   font-size: 1.35rem;
   font-weight: 700;
   opacity: 0;
+  visibility: hidden;
   position: absolute;
   top: 0;
   left: 50%;
   transform: translate(-50%, 10px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
   white-space: nowrap;
 }
 
@@ -1211,8 +1227,7 @@ a:hover {
 }
 
 .jk-wallet.is-open .jk-wallet-card.is-selected {
-  z-index: 100 !important;
-  transition-delay: 0s !important;
+  z-index: 100;
 }
 
 .jk-wallet.is-open .jk-wallet-card--pago-movil.is-selected {
@@ -1241,6 +1256,7 @@ a:hover {
 
 .jk-wallet.is-open .jk-wallet-balance-real {
   opacity: 1;
+  visibility: visible;
   transform: translate(-50%, 0);
 }
 
@@ -1278,6 +1294,10 @@ a:hover {
   .jk-wallet-pocket {
     width: 260px;
     height: 150px;
+  }
+
+  .jk-wallet-pocket-content {
+    top: 34px;
   }
 
   .jk-wallet-card {
@@ -1342,6 +1362,10 @@ a:hover {
     height: 142px;
   }
 
+  .jk-wallet-pocket-content {
+    top: 28px;
+  }
+
   .jk-wallet-card {
     width: 222px;
     height: 124px;
@@ -1383,4 +1407,4 @@ a:hover {
     padding: 1rem;
   }
 }
-/* === CARTERA TEMPORAL (.jk-wallet-*): Fin === */
+/* === SECCIÓN MÉTODOS DE PAGO (.jk-wallet-*): Fin === */

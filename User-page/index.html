@@ -63,24 +63,24 @@
       </section>
       <!-- === CATÁLOGO (FILTROS Y PRODUCTOS): Fin === -->
 
-      <!-- === CARTERA TEMPORAL (MÉTODOS DE PAGO - PRUEBA): Inicio === -->
+      <!-- === SECCIÓN MÉTODOS DE PAGO: Inicio === -->
       <!-- From Uiverse.io by byllzz - https://uiverse.io/byllzz/rude-bat-50
-           MIT License, Copyright (c) byllzz (Bilal Malik) -->
+      MIT License, Copyright (c) byllzz (Bilal Malik) -->
       <section class="section jk-wallet-section" id="payment-methods-test" aria-labelledby="payment-methods-title">
         <div class="wrap">
           <div class="section-head">
             <div>
-              <h2 id="payment-methods-title">Métodos de pago (prueba)</h2>
-              <p>Bloque visual temporal. Pasa el cursor o toca la cartera para ver las opciones disponibles.</p>
+              <h2 id="payment-methods-title">Métodos de pago</h2>
+              <p>Toca o haz clic en la cartera para ver las opciones disponibles.</p>
             </div>
           </div>
 
           <div class="jk-wallet-layout">
             <div class="jk-wallet-stage">
-              <div class="jk-wallet" id="jk-wallet" role="button" tabindex="0" aria-expanded="false" aria-label="Abrir cartera de métodos de pago">
+              <div class="jk-wallet" id="jk-wallet" role="group" aria-label="Cartera de métodos de pago">
                 <div class="jk-wallet-back"></div>
 
-                <div class="jk-wallet-card jk-wallet-card--pago-movil" data-wallet-method="pago-movil" tabindex="0">
+                <div class="jk-wallet-card jk-wallet-card--pago-movil" data-wallet-method="pago-movil" role="button" tabindex="0" aria-pressed="false">
                   <div class="jk-wallet-card-inner">
                     <div class="jk-wallet-card-top">
                       <span>Pago Móvil</span>
@@ -92,14 +92,14 @@
                         <span class="jk-wallet-value">C.I. V-12345678</span>
                       </div>
                       <div class="jk-wallet-number-wrap">
-                        <span class="jk-wallet-hidden-stars">**** 0000</span>
+                        <span class="jk-wallet-hidden-stars" aria-hidden="true">**** 0000</span>
                         <span class="jk-wallet-number">0414-0000000</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="jk-wallet-card jk-wallet-card--transfer" data-wallet-method="transfer" tabindex="0">
+                <div class="jk-wallet-card jk-wallet-card--transfer" data-wallet-method="transfer" role="button" tabindex="0" aria-pressed="false">
                   <div class="jk-wallet-card-inner">
                     <div class="jk-wallet-card-top">
                       <span>Transferencia</span>
@@ -111,14 +111,14 @@
                         <span class="jk-wallet-value">Cuenta corriente</span>
                       </div>
                       <div class="jk-wallet-number-wrap">
-                        <span class="jk-wallet-hidden-stars">**** 0000</span>
+                        <span class="jk-wallet-hidden-stars" aria-hidden="true">**** 0000</span>
                         <span class="jk-wallet-number">0102-0000-00-0000000000</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="jk-wallet-card jk-wallet-card--binance" data-wallet-method="binance" tabindex="0">
+                <div class="jk-wallet-card jk-wallet-card--binance" data-wallet-method="binance" role="button" tabindex="0" aria-pressed="false">
                   <div class="jk-wallet-card-inner">
                     <div class="jk-wallet-card-top">
                       <span>Binance</span>
@@ -130,14 +130,14 @@
                         <span class="jk-wallet-value">prueba@ejemplo.com</span>
                       </div>
                       <div class="jk-wallet-number-wrap">
-                        <span class="jk-wallet-hidden-stars">**** 6789</span>
+                        <span class="jk-wallet-hidden-stars" aria-hidden="true">**** 6789</span>
                         <span class="jk-wallet-number">Pay ID 123456789</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="jk-wallet-pocket">
+                <div class="jk-wallet-pocket" role="button" tabindex="0" aria-expanded="false" aria-label="Abrir o cerrar cartera de métodos de pago">
                   <svg class="jk-wallet-pocket-svg" viewBox="0 0 280 160" fill="none" aria-hidden="true">
                     <path
                       class="jk-wallet-pocket-fill"
@@ -152,12 +152,12 @@
                   </svg>
                   <div class="jk-wallet-pocket-content">
                     <div class="jk-wallet-balance-box">
-                      <div class="jk-wallet-balance-stars">******</div>
-                      <div class="jk-wallet-balance-real" data-wallet-balance>$ 0.00</div>
+                      <div class="jk-wallet-balance-stars" aria-hidden="true">******</div>
+                      <div class="jk-wallet-balance-real" data-wallet-balance aria-hidden="true">$ 0.00</div>
                     </div>
                     <div class="jk-wallet-balance-label">
-                      Total Balance
-                      <span class="jk-wallet-bcv-note">Tasa BCV (prueba)</span>
+                      Total del pedido
+                      <span class="jk-wallet-bcv-note">Monto referencial en USD</span>
                     </div>
                     <div class="jk-wallet-eye-wrapper" aria-hidden="true">
                       <svg
@@ -194,18 +194,16 @@
             </div>
 
             <aside class="jk-wallet-detail" id="jk-wallet-detail" aria-live="polite">
-              <p class="jk-wallet-detail-kicker">Detalle del método (prueba)</p>
-              <h3 data-wallet-detail-title>Pago Móvil</h3>
+              <p class="jk-wallet-detail-kicker">Detalle del método</p>
+              <h3 data-wallet-detail-title>Selecciona una tarjeta</h3>
               <dl class="jk-wallet-detail-list" data-wallet-detail-list>
-                <div><dt>Banco</dt><dd>Banco de Venezuela</dd></div>
-                <div><dt>Cédula</dt><dd>V-12345678</dd></div>
-                <div><dt>Teléfono</dt><dd>0414-0000000</dd></div>
+                <div><dt>Opciones</dt><dd>Abre la cartera y toca una tarjeta para ver sus datos.</dd></div>
               </dl>
             </aside>
           </div>
         </div>
       </section>
-      <!-- === CARTERA TEMPORAL (MÉTODOS DE PAGO - PRUEBA): Fin === -->
+      <!-- === SECCIÓN MÉTODOS DE PAGO: Fin === -->
     </main>
 
     <!-- === FOOTER (REDES Y CONTACTO): Inicio === -->
