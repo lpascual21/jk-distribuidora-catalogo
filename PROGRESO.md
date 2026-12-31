@@ -10,10 +10,14 @@ Sitio estático en HTML, CSS y JavaScript moderno (**ES6+**), sin frameworks ni 
   - Textos visibles al cliente e interfaz en **español**.
 - **Moneda:** `$` (USD).
 - **Alcance actual:** Sin frameworks, sin bundler, sin APIs ni backend real. No inventar endpoints ni dependencias externas innecesarias.
-- **Estructura del repositorio (`PROYECTO-NUEVO/`):**
+- **Estructura del repositorio (`jk-distribuidora-catalogo/`):**
   - `User-page/` → Catálogo público (`assets/`, `css/`, `js/`, `index.html`).
   - `Admin-page/` → Prototipo de panel administrativo local (crear, editar, pausar, vista previa de imagen y exportar `products.js`).
   - `PROGRESO.md` → Fuente de verdad y relevo entre editores/agentes.
+  - **Flujo de trabajo por roles:** Todo cambio relevante empieza en modo Revisor / Auditor (diagnóstico y plan sin editar), espera aprobación explícita ("Aprobado"), pasa a Constructor / Editor + Tester / Verificador (`node --check` y `0` `var`) y cierra actualizando `Handoff` e `Historial de avance`.
+- **Aislamiento de módulos:** Mientras se construye `Admin-page/`, no modificar `User-page/` ni `User-page/js/products.js` salvo instrucción explícita.
+- **UX de `Admin-page/`:** Interfaz simple para usuarios no técnicos con vista tipo tablero/pipeline por etapas/estados (p. ej., Borrador, Activo, Lote del día, Agotado), CRUD, vista previa de imagen y exportación limpia a `products.js` mediante `localStorage`.
+
 
 ## Qué hay construido (Fase 1 + Fase 1.5)
 
