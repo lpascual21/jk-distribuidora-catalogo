@@ -55,43 +55,45 @@ Sitio estático en HTML, CSS y JavaScript moderno (**ES6+**), sin frameworks ni 
 - Build: ninguno (sitio estático).
 - Destino / output: `/` (raíz). Entrada: `index.html`.
 
-## Limitación del stock sin backend
+## Limitación del stock y borrador sin backend
 
-El inventario vive en `User-page/js/products.js` y se descuenta **solo en esta pestaña** respecto al carrito. No hay servidor: dos clientes pueden reservar las mismas unidades; recargar restaura el stock del archivo (el carrito puede reaparecer desde `localStorage`); borrar datos del navegador borra el pedido. El stock no es fuente de verdad hasta que exista un backend.
+El inventario vive en `User-page/js/products.js` y se descuenta **solo en esta pestaña** respecto al carrito. En `Admin-page/`, el borrador (`jk_admin_products_draft_v1`) y su **Vista previa en vivo** funcionan localmente en el navegador actual: la **sincronización multiusuario en tiempo real** y el stock compartido entre dispositivos quedan para la fase de backend/API.
 
 ## Pendientes y hoja de ruta (evolución futura)
 
 - **Corto plazo (Fase 1.5 — Auditoría y Admin):**
   - ~~Auditar y migrar `var` → `const` / `let` (ES6+) en `User-page/js/products.js` y `User-page/js/app.js`.~~ *(Completado: `products.js` sin `var`; 34 declaraciones `var` migradas a `const`/`let` en `app.js`).*
   - ~~Revisar inconsistencia de datos: `savory-pinchos` tiene `status: "coming_soon"` pero conserva `stock: 7` (alinear a `0` si aplica).~~ *(Verificado: `savory-pinchos` ya tiene `stock: 0` en `User-page/js/products.js`).*
-  - Construir prototipo funcional de `Admin-page/` (formulario CRUD, vista previa de imagen local + ruta manual `assets/...`, tabla de productos, borrador en `localStorage`, copiar y descargar `products.js`).
+  - ~~Construir prototipo funcional de `Admin-page/` (formulario CRUD, vista previa de imagen local + ruta manual `assets/...`, tabla de productos, borrador en `localStorage`, vista previa en vivo, copiar y descargar `products.js`).~~ *(Completado en `Admin-page/`.)*
   - Reemplazar logo oficial, fotos reales en `User-page/assets/` y número real de WhatsApp en `window.JK_CONFIG`.
 - **Mediano plazo (Fase 2 — Pedidos y UX):**
   - Armado automático de mensaje de pedido prellenado para WhatsApp.
   - Mejoras de accesibilidad, rendimiento y modularización (ES Modules si crece el código).
 - **Largo plazo (Fase 3 — Escalabilidad / Backend):**
-  - Base de datos real, API REST, autenticación para `Admin-page/`, stock compartido en tiempo real y pasarela/registro de pedidos.
+  - Base de datos real, API REST, autenticación para `Admin-page/`, **sincronización multiusuario en tiempo real**, stock compartido y pasarela/registro de pedidos.
 
 ## Handoff (Relevo entre editores / agentes)
 
 - **Último editor / modelo:** Antigravity (`Gemini Hydrogen (Medium)`) — 2026-12-31.
-- **Archivos tocados:** `Admin-page/index.html`, `Admin-page/css/styles.css`, `Admin-page/js/admin.js` (pulido visual del modal sin scroll horizontal, columna `"Lote del día"` en una línea, y botones `"Descargar catálogo"` / `"Copiar catálogo"`), `PROGRESO.md`. (`User-page/` y `User-page/js/products.js` intactos).
+- **Archivos tocados:** `Admin-page/index.html`, `Admin-page/css/styles.css`, `Admin-page/js/admin.js` (pestaña **"Vista previa"** en vivo del borrador `jk_admin_products_draft_v1`), `PROGRESO.md`. (`User-page/` y `User-page/js/products.js` intactos, sin enlaces de admin en el menú público).
 - **Resultado del testeo:**
   - `node --check Admin-page/js/admin.js` → exit `0` (OK).
   - Verificación de `var` en `Admin-page/js/admin.js` → `0` coincidencias.
+  - Verificación de IDs DOM (`44` IDs en `admin.js` vs `Admin-page/index.html`) → `0` faltantes.
   - `git status -s` → `User-page/` sin modificaciones.
 - **Qué quedó listo:**
-  - Modal CRUD en `Admin-page/css/styles.css` sin scroll horizontal (`overflow-x: hidden`, `min-width: 0` en contenedores grid y `overflow-wrap: anywhere` en hints), más ancho en escritorio (`min(100% - 2rem, 740px)`) y espaciado compacto para leer completo `"Etapa en el catálogo"`.
-  - Tercera columna del tablero renombrada a `"Lote del día"` (manteniendo `daily_batch`) para alinear las 4 columnas horizontalmente.
-  - Botones principales renombrados a **`Descargar catálogo`** y **`Copiar catálogo`** (descargando `products.js`) con guía de 3 pasos actualizada para usuario no técnico.
+  - Pestaña **`Vista previa`** en `Admin-page/` que renderiza en vivo el borrador local (`jk_admin_products_draft_v1`) con la estética del catálogo público (`User-page/`), los 4 estados (`coming_soon`, `made_to_order`, `daily_batch`, `sold_out`) sin exponer `stock` numérico, precios unitarios y de mayoreo en `$`, y resumen de `window.JK_CONFIG` conservado al exportar.
+  - Documentado en `PROGRESO.md` que la sincronización multiusuario en tiempo real queda para la fase de backend/API.
 - **Qué sigue pendiente:**
-  - Prueba manual en navegador (`Go Live`) de `Admin-page/index.html` y `User-page/index.html`.
+  - Prueba manual en navegador (`Go Live`) de la pestaña **`Vista previa`** en `Admin-page/index.html` y de `User-page/index.html`.
   - Reemplazar logo oficial, agregar fotos reales en `User-page/assets/` y confirmar número final de WhatsApp en `window.JK_CONFIG`.
 - **Siguiente editor:** Cualquier agente (Antigravity, Cursor, VS Code, OpenCode).
 - **Siguiente paso exacto:**
-  1. Verificar en navegador (`Go Live`) el modal de edición, la alineación del tablero de 4 columnas y los botones de exportación en `Admin-page/index.html`.
+  1. Probar en `Go Live` la pestaña **`Vista previa`** tras editar o mover un producto en `Admin-page/index.html`, y luego pasar a cargar las fotos reales en `User-page/assets/`.
 
 ### Historial de avance
+
+- **2026-12-31 — Antigravity (`Gemini Hydrogen (Medium)`):** Se agregó la pestaña **`Vista previa`** en vivo en `Admin-page/` (`Admin-page/index.html`, `Admin-page/css/styles.css`, `Admin-page/js/admin.js`) usando ES6+ (`0` `var`) para renderizar el borrador `jk_admin_products_draft_v1` con la estética y estados del catálogo público (`coming_soon`, `made_to_order`, `daily_batch`, `sold_out`) y resumen de `window.JK_CONFIG`, sin modificar `User-page/` ni `User-page/js/products.js`. Documentado en `PROGRESO.md` que la sincronización multiusuario en tiempo real queda para backend/API. Validado con `node --check` (exit `0`), `44/44` IDs DOM y `0` `var`.
 
 - **2026-12-31 — Antigravity (`Gemini Hydrogen (Medium)`):** Pulido visual en `Admin-page/` (`Admin-page/index.html`, `Admin-page/css/styles.css`, `Admin-page/js/admin.js`): se eliminó el scroll horizontal del modal (`overflow-x: hidden`, `min-width: 0`), se amplió a `740px` en escritorio con padding compacto; se acortó la 3.ª columna a `"Lote del día"` (conservando `daily_batch`); y se renombraron los botones a `"Descargar catálogo"` y `"Copiar catálogo"` manteniendo `products.js` como archivo descargado. Validado con `node --check` (exit `0`), `0` `var` y `User-page/` intacta.
 

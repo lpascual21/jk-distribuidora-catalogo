@@ -94,6 +94,9 @@
             <button type="button" class="view-btn" data-view="table" aria-pressed="false">
               Tabla
             </button>
+            <button type="button" class="view-btn" data-view="preview" aria-pressed="false">
+              Vista previa
+            </button>
           </div>
         </section>
         <!-- === FILTROS, BUSCADOR Y SELECTOR DE VISTA: Fin === -->
@@ -124,6 +127,22 @@
           </div>
         </section>
         <!-- === VISTA SECUNDARIA: TABLA DE PRODUCTOS: Fin === -->
+
+        <!-- === VISTA PREVIA EN VIVO DEL CATÁLOGO: Inicio === -->
+        <section class="preview-section" id="preview-view" aria-label="Vista previa en vivo del catálogo" hidden>
+          <div class="preview-banner">
+            <div>
+              <h2>Vista previa en vivo (borrador local)</h2>
+              <p>
+                Así se verá tu catálogo en la tienda con los cambios guardados en este navegador antes de exportar
+                <code>products.js</code>.
+              </p>
+            </div>
+            <p class="preview-config-summary" id="preview-config-summary"></p>
+          </div>
+          <div class="preview-catalog" id="preview-catalog"></div>
+        </section>
+        <!-- === VISTA PREVIA EN VIVO DEL CATÁLOGO: Fin === -->
       </div>
     </main>
 

@@ -67,8 +67,11 @@
     viewButtons: document.querySelectorAll("[data-view]"),
     boardView: document.getElementById("board-view"),
     tableView: document.getElementById("table-view"),
+    previewView: document.getElementById("preview-view"),
     pipelineBoard: document.getElementById("pipeline-board"),
     tableBody: document.getElementById("products-table-body"),
+    previewCatalog: document.getElementById("preview-catalog"),
+    previewConfigSummary: document.getElementById("preview-config-summary"),
     openCreateBtn: document.getElementById("open-create-btn"),
     copyExportBtn: document.getElementById("copy-export-btn"),
     downloadExportBtn: document.getElementById("download-export-btn"),
@@ -523,18 +526,111 @@
     });
   }
 
+  // Renderiza la vista previa en vivo replicando las tarjetas y estados públicos de User-page
+  function renderPreview(filteredList) {
+    if (els.previewConfigSummary) {
+      els.previewConfigSummary.textContent =
+        "Configuración conservada al exportar (window.JK_CONFIG): Moneda " +
+        baseConfig.currency +
+        " · WhatsApp " +
+        baseConfig.whatsappUrl +
+        " · Instagram " +
+        baseConfig.instagramUrl;
+    }
+
+    if (!filteredList.length) {
+      els.previewCatalog.innerHTML =
+        '<p class="preview-empty">No hay productos que coincidan con el filtro.</p>';
+      return;
+    }
+
+    els.previewCatalog.innerHTML = filteredList
+      .map(function (p) {
+        const stage = stageInfo(p.status);
+        const orderable = p.status === "made_to_order" || p.status === "daily_batch";
+        const badge =
+          p.status === "sold_out" || p.status === "coming_soon"
+            ? stage.publicLabel
+            : "";
+        const actionText = orderable ? "Reservar / Consultar" : stage.publicLabel;
+        const wholesaleHint =
+          p.minWholesaleQty > 0
+            ? '<p class="preview-wholesale-hint">Desde ' +
+              p.minWholesaleQty +
+              " u.: " +
+              formatMoney(p.wholesalePrice) +
+              " c/u</p>"
+            : "";
+        const imgSrc = resolveAdminImageSrc(p.image);
+        const mediaHtml = imgSrc
+          ? '<img class="preview-product-img" src="' +
+            escapeHtml(imgSrc) +
+            '" alt="' +
+            escapeHtml(p.name) +
+            '" loading="lazy" data-thumb-img />' +
+            '<span class="preview-img-fallback" hidden>Foto pendiente en User-page/assets/</span>'
+          : '<span class="preview-img-fallback">Sin foto asignada</span>';
+
+        return (
+          '<article class="preview-card' +
+          (orderable ? "" : " is-sold-out") +
+          '">' +
+          '<div class="preview-card-media">' +
+          mediaHtml +
+          (badge
+            ? '<em class="preview-sold-out-badge">' + escapeHtml(badge) + "</em>"
+            : "") +
+          "</div>" +
+          '<div class="preview-card-body">' +
+          '<p class="preview-category">' +
+          escapeHtml(p.category) +
+          "</p>" +
+          "<h3>" +
+          escapeHtml(p.name) +
+          "</h3>" +
+          '<p class="preview-desc">' +
+          escapeHtml(p.description || "") +
+          "</p>" +
+          '<div class="preview-card-meta">' +
+          '<span class="preview-price">' +
+          formatMoney(p.unitPrice) +
+          "</span>" +
+          '<span class="preview-stock' +
+          (p.status === "sold_out" ? " preview-stock-zero" : "") +
+          '">' +
+          escapeHtml(stage.publicLabel) +
+          "</span>" +
+          "</div>" +
+          wholesaleHint +
+          '<button type="button" class="btn btn-gold" disabled title="Botón informativo en vista previa">' +
+          escapeHtml(actionText) +
+          "</button>" +
+          "</div></article>"
+        );
+      })
+      .join("");
+
+    attachThumbFallbacks(els.previewCatalog);
+  }
+
   function renderAll() {
     const filtered = getFilteredProducts();
     renderStatusBar();
     renderFilters();
     renderBoard(filtered);
     renderTable(filtered);
+    renderPreview(filtered);
   }
 
   function switchView(nextView) {
-    currentView = nextView === "table" ? "table" : "board";
+    if (nextView === "table" || nextView === "preview") {
+      currentView = nextView;
+    } else {
+      currentView = "board";
+    }
     els.boardView.hidden = currentView !== "board";
     els.tableView.hidden = currentView !== "table";
+    els.previewView.hidden = currentView !== "preview";
     els.viewButtons.forEach(function (btn) {
       const active = btn.getAttribute("data-view") === currentView;
       btn.classList.toggle("is-active", active);
